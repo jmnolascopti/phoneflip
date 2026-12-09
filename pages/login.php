@@ -4,7 +4,21 @@ declare(strict_types=1);
 
 $settings = getSettings();
 $flashes = getFlashes();
-$faviconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0071e3"/><stop offset="100%" stop-color="#3b99fc"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><rect x="20" y="11" width="24" height="42" rx="5" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="29" y1="16" x2="35" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="47" r="2" fill="#ffffff"/></svg>';
+$faviconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+    <linearGradient id="phoneFlipGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0071e3"/>
+        <stop offset="100%" stop-color="#3b99fc"/>
+    </linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#phoneFlipGradient)"/>
+<rect x="24" y="15" width="16" height="31" rx="3.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M28 19h8M30 41h4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 25a18 18 0 0 1 30-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M41 9l5 6-7 2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 39a18 18 0 0 1-30 10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M23 55l-5-6 7-2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>';
 $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
 ?>
 <!DOCTYPE html>
@@ -34,7 +48,21 @@ $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
         <div class="apple-card p-4 p-sm-5">
             <div class="text-center mb-4">
                 <div class="brand-mark mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 14px;">
-                    <i data-lucide="smartphone"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
+                        <defs>
+                            <linearGradient id="phoneFlipGradient" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0071e3"/>
+                                <stop offset="100%" stop-color="#3b99fc"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="64" height="64" rx="16" fill="url(#phoneFlipGradient)"/>
+                        <rect x="24" y="15" width="16" height="31" rx="3.5" fill="none" stroke="#fff" stroke-width="3"/>
+                        <path d="M28 19h8M30 41h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M15 25a18 18 0 0 1 30-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M41 9l5 6-7 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M49 39a18 18 0 0 1-30 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M23 55l-5-6 7-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
                 <h1 class="h4 fw-bold mb-1"><?= e(APP_NAME) ?></h1>
                 <p class="small text-secondary mb-0"><?= e($settings['business_name']) ?></p>

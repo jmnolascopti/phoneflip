@@ -19,7 +19,21 @@ $flashes = getFlashes();$pageTitles = [
     'reports'       => 'Reports',
     'settings'      => 'Settings',
 ];
-$currentTitle =$pageTitles[$currentPage] ?? 'Dashboard';$faviconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0071e3"/><stop offset="100%" stop-color="#3b99fc"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><rect x="20" y="11" width="24" height="42" rx="5" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="29" y1="16" x2="35" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="47" r="2" fill="#ffffff"/></svg>';
+$currentTitle =$pageTitles[$currentPage] ?? 'Dashboard';$faviconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+    <linearGradient id="phoneFlipGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0071e3"/>
+        <stop offset="100%" stop-color="#3b99fc"/>
+    </linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#phoneFlipGradient)"/>
+<rect x="24" y="15" width="16" height="31" rx="3.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<path d="M28 19h8M30 41h4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 25a18 18 0 0 1 30-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M41 9l5 6-7 2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 39a18 18 0 0 1-30 10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M23 55l-5-6 7-2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>';
 $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
 ?>
 <!DOCTYPE html>

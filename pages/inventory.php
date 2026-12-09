@@ -209,7 +209,21 @@ $catalogJson = json_encode($phoneModels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX
     <?php if (empty($pagedItems)): ?>
         <div class="p-5 text-center">
             <div class="empty-state-icon mx-auto mb-3">
-                <i data-lucide="smartphone"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
+                    <defs>
+                        <linearGradient id="phoneFlipGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0071e3"/>
+                            <stop offset="100%" stop-color="#3b99fc"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="url(#phoneFlipGradient)"/>
+                    <rect x="24" y="15" width="16" height="31" rx="3.5" fill="none" stroke="#fff" stroke-width="3"/>
+                    <path d="M28 19h8M30 41h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M15 25a18 18 0 0 1 30-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M41 9l5 6-7 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M49 39a18 18 0 0 1-30 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M23 55l-5-6 7-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </div>
                     <h2 class="h6 fw-semibold mb-1">No Matching Inventory Items</h2>
                     <p class="text-secondary small mb-3">Adjust your filters or register a physical phone unit.</p>
