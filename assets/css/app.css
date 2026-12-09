@@ -838,6 +838,23 @@ body {
 .login-card-wrap {
     width: 100%;
     max-width: 410px;
+    margin: auto;
+}
+
+@media (max-width: 575.98px) {
+    .login-viewport {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 20px 16px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card-wrap {
+        width: 100%;
+        max-width: 410px;
+        margin: auto;
+    }
 }
 
 @keyframes pageReveal {

@@ -1,6 +1,6 @@
 </main>
         <footer class="app-footer">
-            <span><?= e(APP_NAME) ?> v<?= e(APP_VERSION) ?> — Created by</span>
+            <span><?= e(APP_NAME) ?> v<?= e(APP_VERSION) ?> — Created by Jmsoqty24</span>
             <span>Currency: <?= e($settings['currency_code']) ?> (<?= e($settings['currency_symbol']) ?>)</span>
         </footer>
     </div>
