@@ -1,0 +1,57 @@
+[
+    {
+        "id": "PAY-20261209095726-DA642C",
+        "transaction_id": "TXN-20261209095726-B5895F",
+        "date": "2026-12-09",
+        "direction": "out",
+        "amount_cents": 500000,
+        "method": "GCash",
+        "reference": "",
+        "notes": "Purchase payment for Infinix Infinix Hot 60 Pro",
+        "created_at": "2026-12-09T09:57:26+08:00"
+    },
+    {
+        "id": "PAY-20261209100128-CF770D",
+        "transaction_id": "TXN-20261209100128-7257F6",
+        "date": "2026-12-09",
+        "direction": "in",
+        "amount_cents": 750000,
+        "method": "Cash",
+        "reference": "",
+        "notes": "Sale payment for Infinix Infinix Hot 60 Pro",
+        "created_at": "2026-12-09T10:01:28+08:00"
+    },
+    {
+        "id": "PAY-20261209101612-E8D466",
+        "transaction_id": "TXN-20261209101612-1A91D9",
+        "date": "2026-12-09",
+        "direction": "out",
+        "amount_cents": 500000,
+        "method": "Cash",
+        "reference": "",
+        "notes": "Purchase payment for Apple iPhone 15 Pro Max",
+        "created_at": "2026-12-09T10:16:12+08:00"
+    },
+    {
+        "id": "PAY-20261209105829-559EB8",
+        "transaction_id": "TXN-20261209105829-6241D1",
+        "date": "2026-12-09",
+        "direction": "in",
+        "amount_cents": 60000,
+        "method": "GCash",
+        "reference": "",
+        "notes": "Reservation downpayment for Apple iPhone 15 Pro Max",
+        "created_at": "2026-12-09T10:58:29+08:00"
+    },
+    {
+        "id": "PAY-20261209113620-998420",
+        "transaction_id": "TXN-20261209100128-7257F6",
+        "date": "2026-12-09",
+        "direction": "out",
+        "amount_cents": 750000,
+        "method": "Cash",
+        "reference": "",
+        "notes": "Warranty/Return refund for Infinix Infinix Hot 60 Pro",
+        "created_at": "2026-12-09T11:36:20+08:00"
+    }
+]

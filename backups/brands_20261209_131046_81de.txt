@@ -1,0 +1,107 @@
+[
+    {
+        "id": "BRD-APPLE",
+        "name": "Apple",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-SAMSUNG",
+        "name": "Samsung",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-XIAOMI",
+        "name": "Xiaomi",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-REDMI",
+        "name": "Redmi",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-POCO",
+        "name": "POCO",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-INFINIX",
+        "name": "Infinix",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-TECNO",
+        "name": "TECNO",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-ITEL",
+        "name": "itel",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-OPPO",
+        "name": "OPPO",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-REALME",
+        "name": "realme",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-VIVO",
+        "name": "vivo",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-HONOR",
+        "name": "HONOR",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-HUAWEI",
+        "name": "Huawei",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-ONEPLUS",
+        "name": "OnePlus",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-GOOGLE",
+        "name": "Google",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-ASUS",
+        "name": "ASUS ROG",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-REDMAGIC",
+        "name": "RedMagic",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-NOTHING",
+        "name": "Nothing",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-ZTE",
+        "name": "ZTE / nubia",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-CHERRY",
+        "name": "Cherry Mobile",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    },
+    {
+        "id": "BRD-OTHER",
+        "name": "Other",
+        "created_at": "2026-12-09T09:53:51+08:00"
+    }
+]

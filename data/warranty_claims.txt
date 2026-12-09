@@ -1,0 +1,15 @@
+[
+    {
+        "id": "WRN-20261209113620-C474E9",
+        "transaction_id": "TXN-20261209100128-7257F6",
+        "phone_id": "PHN-20261209095726-626C1B",
+        "device_label": "Infinix Infinix Hot 60 Pro",
+        "counterparty_name": "Facebook User",
+        "claim_type": "Full Refund",
+        "refunded_amount_cents": 750000,
+        "retained_fee_cents": 0,
+        "reason": "changed of mind",
+        "date": "2026-12-09",
+        "created_at": "2026-12-09T11:36:20+08:00"
+    }
+]

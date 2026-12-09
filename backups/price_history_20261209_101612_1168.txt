@@ -1,0 +1,13 @@
+[
+    {
+        "id": "PRC-20261209095726-4B8573",
+        "phone_id": "PHN-20261209095726-626C1B",
+        "brand": "Infinix",
+        "model": "Infinix Hot 60 Pro",
+        "asking_price_cents": 750000,
+        "min_selling_price_cents": 650000,
+        "cost_basis_cents": 500000,
+        "reason": "Purchased via TXN-20261209095726-B5895F",
+        "recorded_at": "2026-12-09T09:57:26+08:00"
+    }
+]

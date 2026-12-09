@@ -1,0 +1,13 @@
+[
+    {
+        "id": "PAY-20261209095726-DA642C",
+        "transaction_id": "TXN-20261209095726-B5895F",
+        "date": "2026-12-09",
+        "direction": "out",
+        "amount_cents": 500000,
+        "method": "GCash",
+        "reference": "",
+        "notes": "Purchase payment for Infinix Infinix Hot 60 Pro",
+        "created_at": "2026-12-09T09:57:26+08:00"
+    }
+]

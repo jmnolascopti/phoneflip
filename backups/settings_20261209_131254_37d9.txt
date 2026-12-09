@@ -1,0 +1,11 @@
+{
+    "business_name": "JM's Buy and Sell",
+    "currency_code": "PHP",
+    "currency_symbol": "₱",
+    "default_target_roi": 20,
+    "aging_warning_days": 21,
+    "aging_critical_days": 45,
+    "items_per_page": 15,
+    "auto_backup": true,
+    "updated_at": "2026-12-09T13:12:50+08:00"
+}

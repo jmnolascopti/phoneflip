@@ -1,0 +1,50 @@
+[
+    {
+        "id": "TPL-1",
+        "brand": "Apple",
+        "model": "iPhone 13",
+        "ram": "4GB",
+        "rom": "128GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    },
+    {
+        "id": "TPL-2",
+        "brand": "Apple",
+        "model": "iPhone 14 Pro",
+        "ram": "6GB",
+        "rom": "256GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    },
+    {
+        "id": "TPL-3",
+        "brand": "Apple",
+        "model": "iPhone 15 Pro Max",
+        "ram": "8GB",
+        "rom": "256GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    },
+    {
+        "id": "TPL-4",
+        "brand": "Samsung",
+        "model": "Galaxy S24 Ultra",
+        "ram": "12GB",
+        "rom": "512GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    },
+    {
+        "id": "TPL-5",
+        "brand": "Infinix",
+        "model": "GT 20 Pro",
+        "ram": "12GB",
+        "rom": "256GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    },
+    {
+        "id": "TPL-6",
+        "brand": "POCO",
+        "model": "X6 Pro 5G",
+        "ram": "12GB",
+        "rom": "512GB",
+        "created_at": "2026-12-09T10:45:40+08:00"
+    }
+]
