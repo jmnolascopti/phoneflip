@@ -16,6 +16,10 @@ RUN mkdir -p /var/www/html/uploads \
     && chmod -R 775 /var/www/html/uploads \
     && chmod -R 775 /var/www/html/storage \
     && chmod -R 775 /var/www/html/includes/storage
+    
+RUN mkdir -p /var/www/html/backups /var/www/html/data \
+    && chown -R www-data:www-data /var/www/html/backups /var/www/html/data \
+    && chmod -R 775 /var/www/html/backups /var/www/html/data
 
 EXPOSE 10000
 
