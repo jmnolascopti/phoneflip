@@ -60,7 +60,11 @@ if ($action === 'create_full_backup') {
         'stores'     => [],
     ];
 
-    foreach (array_keys(DATA_FILES) as $key) {$bundle['stores'][$key] = readData($key);
+    foreach (array_keys(DATA_FILES) as $key) {
+        if ($key === 'users' && isAccountDataIsolated()) {
+            continue;
+        }
+        $bundle['stores'][$key] = readData($key);
     }
 
     $json = json_encode($bundle, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -69,7 +73,7 @@ if ($action === 'create_full_backup') {
         redirect('../index.php?page=settings');
     }
 
-    $backupFilename = 'full_backup_' . date('Ymd_His') . '.txt';
+    $backupFilename = getAccountFullBackupPrefix() . date('Ymd_His') . '.txt';
     $backupDest = BACKUP_PATH . DIRECTORY_SEPARATOR . $backupFilename;
 
     if (file_put_contents($backupDest,$json, LOCK_EX) !== false) {
@@ -87,7 +91,11 @@ if ($action === 'download_full_backup') {$bundle = [
         'stores'     => [],
     ];
 
-    foreach (array_keys(DATA_FILES) as $key) {$bundle['stores'][$key] = readData($key);
+    foreach (array_keys(DATA_FILES) as $key) {
+        if ($key === 'users' && isAccountDataIsolated()) {
+            continue;
+        }
+        $bundle['stores'][$key] = readData($key);
     }
 
     $json = json_encode($bundle, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -104,7 +112,7 @@ if ($action === 'restore_backup') {$rawJson = '';
 
     if (!empty($_POST['server_backup_file'])) {
         $selectedFile = basename((string)$_POST['server_backup_file']);
-        if (!str_starts_with($selectedFile, 'full_backup_') || !str_ends_with($selectedFile, '.txt')) {
+        if (!isFullBackupForCurrentAccount($selectedFile)) {
             setFlash('danger', 'Invalid server backup file selected.');
             redirect('../index.php?page=settings');
         }
@@ -131,11 +139,17 @@ if ($action === 'restore_backup') {$rawJson = '';
     }
 
     foreach (array_keys(DATA_FILES) as $key) {
+        if ($key === 'users' && isAccountDataIsolated()) {
+            continue;
+        }
         createBackupSnapshot($key);
     }
 
     $restoredCount = 0;
     foreach (array_keys(DATA_FILES) as $key) {
+        if ($key === 'users' && isAccountDataIsolated()) {
+            continue;
+        }
         if (isset($decoded['stores'][$key]) && is_array($decoded['stores'][$key])) {
             writeData($key,$decoded['stores'][$key], false);$restoredCount++;
         }

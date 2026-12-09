@@ -86,7 +86,30 @@ if ($action === 'create_purchase') {
 
     if ($brand === '' || $model === '') {
         setFlash('danger', 'Brand and Model are required to record a purchase.');
-        redirect('../index.php?page=purchases');
+        redirect('../index.php?page=purchases&focus=' . ($brand === '' ? 'phoneBrandSelect' : 'phoneModelInput'));
+    }
+
+    $ramCapacity = (int)extractCapacityNumber($ram);
+    $storageCapacity = (int)extractCapacityNumber($storage);
+    if ($ramCapacity < 1 || $ramCapacity > 128) {
+        setFlash('danger', 'Enter a valid RAM capacity between 1 and 128 GB.');
+        redirect('../index.php?page=purchases&focus=phoneRamInput');
+    }
+    if ($storageCapacity < 8 || $storageCapacity > 4096) {
+        setFlash('danger', 'Enter a valid storage capacity between 8 and 4096 GB.');
+        redirect('../index.php?page=purchases&focus=phoneStorageInput');
+    }
+    if ($purchasePriceCents <= 0) {
+        setFlash('danger', 'Purchase price must be greater than zero.');
+        redirect('../index.php?page=purchases&focus=purchasePriceInput');
+    }
+    if ($askingPriceCents <= 0) {
+        setFlash('danger', 'Target asking price must be greater than zero.');
+        redirect('../index.php?page=purchases&focus=askingPriceInput');
+    }
+    if ($minSellingPriceCents > $askingPriceCents) {
+        setFlash('danger', 'Minimum floor price cannot be greater than the target asking price.');
+        redirect('../index.php?page=purchases&focus=minSellingPriceInput');
     }
 
     if ($imei !== '') {
@@ -240,13 +263,8 @@ if ($action === 'create_sale') {
     }
 
     $currentStatus = (string)($phone['status'] ?? 'available');
-    if ($currentStatus === 'sold') {
-        setFlash('danger', 'Duplicate sale blocked: this unit has already been marked as sold.');
-        redirect('../index.php?page=sales');
-    }
-
-    if ($currentStatus === 'repair') {
-        setFlash('danger', 'Invalid movement: units currently In Repair cannot be sold until marked Available.');
+    if ($currentStatus !== 'available') {
+        setFlash('danger', 'Only available units can be sold. Refresh the sales page and choose another item.');
         redirect('../index.php?page=sales');
     }
 

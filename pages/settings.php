@@ -12,6 +12,9 @@ $backupFiles = glob(BACKUP_PATH . DIRECTORY_SEPARATOR . 'full_backup_*.txt');
 if (is_array($backupFiles)) {
     usort($backupFiles, static fn(string $a, string $b): int => filemtime($b) <=> filemtime($a));
     foreach ($backupFiles as $file) {
+        if (!isFullBackupForCurrentAccount(basename($file))) {
+            continue;
+        }
         $serverBackups[] = [
             'name' => basename($file),
             'size' => round((filesize($file) ?: 0) / 1024, 1),
@@ -22,7 +25,7 @@ if (is_array($backupFiles)) {
 
 $storageHealth = [];
 foreach (DATA_FILES as $key => $filename) {
-    $path = DATA_PATH . DIRECTORY_SEPARATOR . $filename;
+    $path = getDataFilePath($key);
     $records = readData($key);
     $storageHealth[] = [
         'key'      => $key,
@@ -149,7 +152,7 @@ foreach (DATA_FILES as $key => $filename) {
     <h2 class="section-title mb-1">Account & Login Credentials</h2>
     <p class="section-subtitle mb-3">Update your sign-in username and password stored in <code>data/users.txt</code>.</p>
 
-    <form method="post" action="actions/auth_action.php" class="row g-3 align-items-end">
+    <form method="post" action="actions/auth_action.php" class="row g-3 align-items-end" data-password-confirm>
         <?= csrfField() ?>
         <input type="hidden" name="action" value="update_credentials">
         <?php $currentAuth = getAuthUser(); ?>
@@ -173,6 +176,45 @@ foreach (DATA_FILES as $key => $filename) {
             </div>
         </div>
     </form>
+
+    <?php if (empty($currentAuth['isolated_data'])): ?>
+        <?php $managedAccounts = array_values(array_filter(readData('users'), static fn(array $user): bool => !empty($user['isolated_data']))); ?>
+        <div class="mt-4 pt-3 border-top">
+            <h3 class="h6 fw-bold mb-1">Account Password Resets</h3>
+            <p class="small text-secondary mb-3">Reset passwords for registered accounts. Their reset requests appear here.</p>
+            <?php if (empty($managedAccounts)): ?>
+                <p class="small text-secondary mb-0">No registered accounts yet.</p>
+            <?php else: ?>
+                <div class="table-responsive">
+                    <table class="table apple-table align-middle mb-0">
+                        <thead>
+                            <tr><th>Username</th><th>Password Reset Request</th><th>Set New Password</th></tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($managedAccounts as $account): ?>
+                                <tr>
+                                    <td class="fw-medium"><?= e($account['username'] ?? '') ?></td>
+                                    <td class="small text-secondary">
+                                        <?= !empty($account['password_reset_requested_at']) ? e(formatDateTimeDisplay($account['password_reset_requested_at'])) : 'No request' ?>
+                                    </td>
+                                    <td>
+                                        <form method="post" action="actions/auth_action.php" class="d-flex flex-wrap gap-2" data-password-confirm>
+                                            <?= csrfField() ?>
+                                            <input type="hidden" name="action" value="reset_account_password">
+                                            <input type="hidden" name="user_id" value="<?= e($account['id'] ?? '') ?>">
+                                            <input type="password" name="password" class="form-control form-control-sm apple-input" minlength="8" placeholder="New password" aria-label="New password for <?= e($account['username'] ?? '') ?>" required>
+                                            <input type="password" name="confirm_password" class="form-control form-control-sm apple-input" minlength="8" placeholder="Confirm" aria-label="Confirm new password for <?= e($account['username'] ?? '') ?>" required>
+                                            <button type="submit" class="btn btn-apple-secondary btn-sm">Reset</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </div>
 
 <div id="catalogSection" class="row g-4 mb-4">

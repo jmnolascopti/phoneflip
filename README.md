@@ -45,6 +45,12 @@ After logging in:
 4. Change the username or password if needed.
 5. Select **Update**.
 
+### Accounts and Password Recovery
+
+New accounts use a unique username and password. Account records are stored separately under `data/accounts/`; the existing account keeps its current data files.
+
+If an account owner forgets their password, they can request a reset from the sign-in page. The desk owner can set a new password for that account from **Settings**. This local workflow does not use email delivery or verification codes.
+
 ## 4. Main Screen
 
 The left navigation is divided into four areas.

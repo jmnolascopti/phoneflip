@@ -118,16 +118,47 @@ function resolveDataFilePath(string $key): string
     if (!array_key_exists($key, DATA_FILES)) {
         throw new InvalidArgumentException('Invalid data store key: ' . $key);
     }
+
+    $account = $_SESSION['auth_user'] ?? null;
+    $accountId = is_array($account) ? preg_replace('/[^A-Za-z0-9_-]/', '', (string)($account['id'] ?? '')) : '';
+    if ($key !== 'users' && !empty($account['isolated_data']) && $accountId !== '') {
+        $accountDirectory = DATA_PATH . DIRECTORY_SEPARATOR . 'accounts' . DIRECTORY_SEPARATOR . $accountId;
+        if (!is_dir($accountDirectory)) {
+            mkdir($accountDirectory, 0755, true);
+        }
+        return $accountDirectory . DIRECTORY_SEPARATOR . DATA_FILES[$key];
+    }
+
     return DATA_PATH . DIRECTORY_SEPARATOR . DATA_FILES[$key];
 }
 
 function getDataFilePath(string $key): string
 {
-    if (!array_key_exists($key, DATA_FILES)) {
-        throw new InvalidArgumentException('Unknown storage key: ' . $key);
+    return resolveDataFilePath($key);
+}
+
+function isAccountDataIsolated(): bool
+{
+    return !empty($_SESSION['auth_user']['isolated_data']);
+}
+
+function getAccountFullBackupPrefix(): string
+{
+    if (!isAccountDataIsolated()) {
+        return 'full_backup_';
     }
 
-    return DATA_PATH . DIRECTORY_SEPARATOR . DATA_FILES[$key];
+    $accountId = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_SESSION['auth_user']['id'] ?? ''));
+    return 'full_backup_' . $accountId . '_';
+}
+
+function isFullBackupForCurrentAccount(string $filename): bool
+{
+    if (isAccountDataIsolated()) {
+        return str_starts_with($filename, getAccountFullBackupPrefix()) && str_ends_with($filename, '.txt');
+    }
+
+    return preg_match('/^full_backup_\d{8}_\d{6}\.txt$/', $filename) === 1;
 }
 
 function readData(string $key): array

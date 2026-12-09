@@ -54,21 +54,57 @@ foreach ($dealItems as $item) {
                                     $asking = (int)($p['asking_price_cents'] ?? 0);
                                     $floor = (int)($p['min_selling_price_cents'] ?? 0);
                                     $isOtherProduct = ($p['item_category'] ?? 'phone') === 'other';
-                                    $label = displayDeviceName($p['brand'] ?? '', $p['model'] ?? '') . ($isOtherProduct
-                                        ? (!empty($p['color']) ? ' (' . $p['color'] . ')' : '')
-                                        : ' (' . formatSpecsGb('', $p['storage'] ?? '') . ' • ' . ($p['color'] ?? '') . ')');
+                                    $specs = formatSpecsGb($p['ram'] ?? '', $p['storage'] ?? '');
+                                    $label = displayDeviceName($p['brand'] ?? '', $p['model'] ?? '') . (!$isOtherProduct && $specs !== '—'
+                                        ? ' (' . $specs . ')'
+                                        : '');
                                     $itemTypeLabel = $isOtherProduct ? 'Other Product' : 'Phone';
                                     ?>
                                     <option value="<?= e($p['id']) ?>"
                                             data-category="<?= e($itemTypeLabel) ?>"
+                                            data-brand="<?= e($p['brand'] ?? '') ?>"
+                                            data-model="<?= e($p['model'] ?? '') ?>"
+                                            data-ram="<?= e($p['ram'] ?? '') ?>"
+                                            data-storage="<?= e($p['storage'] ?? '') ?>"
+                                            data-color="<?= e($p['color'] ?? '') ?>"
+                                            data-condition="<?= e($p['condition'] ?? '') ?>"
+                                            data-imei="<?= e($p['imei'] ?? '') ?>"
+                                            data-serial="<?= e($p['serial_number'] ?? '') ?>"
                                             data-cost="<?= e((string)fromCents($costBasis)) ?>"
                                             data-asking="<?= e((string)fromCents($asking)) ?>"
                                             data-floor="<?= e((string)fromCents($floor)) ?>"
+                                            data-review-cost="<?= e(formatMoney($costBasis)) ?>"
+                                            data-review-asking="<?= e(formatMoney($asking)) ?>"
+                                            data-review-floor="<?= e(formatMoney($floor)) ?>"
                                             <?= $preselectedPhoneId === ($p['id'] ?? '') ? 'selected' : '' ?>>
-                                        [<?= e($itemTypeLabel) ?>] <?= e($label) ?> — Ask: <?= e(formatMoney($asking)) ?> [<?= e($p['id']) ?>]
+                                        [<?= e($itemTypeLabel) ?>] <?= e($label) ?> — <?= e(formatMoney($asking)) ?> [<?= e($p['id']) ?>]
                                     </option>
                                 <?php endforeach; ?>
                             </select>
+                        </div>
+
+                        <div class="col-12 d-none" id="saleItemReview">
+                            <div class="spec-box">
+                                <div class="fw-semibold mb-2">Review selected item</div>
+                                <div class="row g-2 small" aria-live="polite">
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Type</span><div id="saleReviewCategory">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Brand</span><div id="saleReviewBrand">—</div></div>
+                                    <div class="col-12 col-md-4"><span class="text-secondary">Model / Product</span><div id="saleReviewModel">—</div></div>
+                                    <div class="col-6 col-md-4" id="saleReviewRamWrap"><span class="text-secondary">RAM</span><div id="saleReviewRam">—</div></div>
+                                    <div class="col-6 col-md-4" id="saleReviewStorageWrap"><span class="text-secondary">Storage</span><div id="saleReviewStorage">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Color</span><div id="saleReviewColor">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Condition</span><div id="saleReviewCondition">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">IMEI</span><div id="saleReviewImei">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Serial Number</span><div id="saleReviewSerial">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Asking Price</span><div id="saleReviewAsking">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Minimum Price</span><div id="saleReviewFloor">—</div></div>
+                                    <div class="col-6 col-md-4"><span class="text-secondary">Cost Basis</span><div id="saleReviewCost">—</div></div>
+                                </div>
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input" type="checkbox" id="saleItemReviewed" required disabled>
+                                    <label class="form-check-label small" for="saleItemReviewed">I have checked the selected product details.</label>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="col-12">
@@ -107,7 +143,7 @@ foreach ($dealItems as $item) {
 
                         <div class="col-md-4">
                             <label class="form-label small fw-medium">Final Selling Price *</label>
-                            <input type="number" step="0.01" min="0" name="sale_price" id="salePriceInput" class="form-control apple-input" placeholder="0.00" required>
+                            <input type="number" step="0.01" min="0.01" name="sale_price" id="salePriceInput" class="form-control apple-input" placeholder="0.00" required>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-medium">Selling / Delivery Expense</label>

@@ -38,7 +38,7 @@ if ($action === 'create_phone') {
     $batteryCycles = max(0, (int)($_POST['battery_cycles'] ?? 0));
     $condition = trim((string)($_POST['condition'] ?? 'Excellent'));
     $defects = trim((string)($_POST['defects'] ?? ''));
-    $networkStatus = trim((string)($_POST['network_status'] ?? ($existing['network_status'] ?? 'Factory Unlocked')));
+    $networkStatus = trim((string)($_POST['network_status'] ?? 'Factory Unlocked'));
     $accessories = trim((string)($_POST['accessories'] ?? ''));
     $warrantyType = trim((string)($_POST['device_warranty_type'] ?? ($_POST['purchase_warranty_type'] ?? 'None')));
     $warrantyUntil = trim((string)($_POST['device_warranty_until'] ?? ($_POST['purchase_warranty_until'] ?? '')));
@@ -52,7 +52,30 @@ if ($action === 'create_phone') {
 
     if ($brand === '' || $model === '') {
         setFlash('danger', 'Brand and Model are required fields.');
-        redirect('../index.php?page=inventory');
+        redirect('../index.php?page=inventory&focus=' . ($brand === '' ? 'phoneBrandSelect' : 'phoneModelInput'));
+    }
+
+    $ramCapacity = (int)extractCapacityNumber($ram);
+    $storageCapacity = (int)extractCapacityNumber($storage);
+    if ($ramCapacity < 1 || $ramCapacity > 128) {
+        setFlash('danger', 'Enter a valid RAM capacity between 1 and 128 GB.');
+        redirect('../index.php?page=inventory&focus=phoneRamInput');
+    }
+    if ($storageCapacity < 8 || $storageCapacity > 4096) {
+        setFlash('danger', 'Enter a valid storage capacity between 8 and 4096 GB.');
+        redirect('../index.php?page=inventory&focus=phoneStorageInput');
+    }
+    if ($purchasePriceCents <= 0) {
+        setFlash('danger', 'Purchase price must be greater than zero.');
+        redirect('../index.php?page=inventory&focus=inventoryPurchasePriceInput');
+    }
+    if ($askingPriceCents <= 0) {
+        setFlash('danger', 'Asking price must be greater than zero.');
+        redirect('../index.php?page=inventory&focus=inventoryAskingPriceInput');
+    }
+    if ($minSellingPriceCents > $askingPriceCents) {
+        setFlash('danger', 'Minimum floor price cannot be greater than the asking price.');
+        redirect('../index.php?page=inventory&focus=inventoryAskingPriceInput');
     }
 
     $allowedStatuses = ['available', 'reserved', 'repair', 'sold'];

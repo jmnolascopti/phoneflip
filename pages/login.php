@@ -41,7 +41,7 @@ $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/app.css?v=<?= e((string)filemtime(BASE_PATH . '/assets/css/app.css')) ?>" rel="stylesheet">
 </head>
 <body class="login-viewport">
     <div class="login-card-wrap page-enter">
@@ -84,7 +84,7 @@ $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
                 <?php endforeach; ?>
             <?php endif; ?>
 
-            <form method="post" action="actions/auth_action.php">
+            <form method="post" action="actions/auth_action.php" id="loginForm">
                 <?= csrfField() ?>
                 <input type="hidden" name="action" value="login">
 
@@ -122,6 +122,44 @@ $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
                     <i data-lucide="log-in" class="icon-sm"></i>
                     <span>Sign In to Desk</span>
                 </button>
+            </form>
+
+            <div class="d-flex justify-content-between mt-3">
+                <button type="button" class="btn btn-link btn-sm p-0" data-auth-target="registerPanel">Create account</button>
+                <button type="button" class="btn btn-link btn-sm p-0" data-auth-target="forgotPanel">Forgot password?</button>
+            </div>
+
+            <form method="post" action="actions/auth_action.php" id="registerPanel" class="auth-panel d-none mt-4" data-password-confirm>
+                <?= csrfField() ?>
+                <input type="hidden" name="action" value="register">
+                <h2 class="h6 fw-bold mb-3">Create account</h2>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium" for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" name="username" class="form-control apple-input" minlength="3" maxlength="50" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium" for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" class="form-control apple-input" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium" for="registerPasswordConfirm">Confirm password</label>
+                    <input type="password" id="registerPasswordConfirm" name="confirm_password" class="form-control apple-input" minlength="8" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn btn-apple-primary w-100 justify-content-center">Register</button>
+                <div class="small text-center mt-3">Already have an account? <button type="button" class="btn btn-link btn-sm p-0" data-auth-target="loginForm">Sign in</button></div>
+            </form>
+
+            <form method="post" action="actions/auth_action.php" id="forgotPanel" class="auth-panel d-none mt-4">
+                <?= csrfField() ?>
+                <input type="hidden" name="action" value="request_password_reset">
+                <h2 class="h6 fw-bold mb-3">Forgot password</h2>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium" for="resetRequestUsername">Username</label>
+                    <input type="text" id="resetRequestUsername" name="username" class="form-control apple-input" autocomplete="username" required>
+                </div>
+                <p class="small text-secondary">The desk owner can reset your password from Settings. No email or code is needed.</p>
+                <button type="submit" class="btn btn-apple-primary w-100 justify-content-center">Request password reset</button>
+                <div class="small text-center mt-3"><button type="button" class="btn btn-link btn-sm p-0" data-auth-target="loginForm">Back to sign in</button></div>
             </form>
         </div>
     </div>

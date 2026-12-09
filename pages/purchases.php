@@ -99,14 +99,14 @@ $catalogJson = json_encode($phoneModels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX
                     <div class="col-md-3">
                         <label class="form-label small fw-medium">RAM</label>
                         <div class="input-group apple-input-group">
-                            <input type="number" name="ram" id="phoneRamInput" class="form-control apple-input" min="1" max="128" step="1" placeholder="8">
+                            <input type="number" name="ram" id="phoneRamInput" class="form-control apple-input" min="1" max="128" step="1" placeholder="8" required>
                             <span class="input-group-text">GB</span>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-medium">Storage</label>
                         <div class="input-group apple-input-group">
-                            <input type="number" name="storage" id="phoneStorageInput" class="form-control apple-input" min="8" max="4096" step="1" placeholder="256">
+                            <input type="number" name="storage" id="phoneStorageInput" class="form-control apple-input" min="8" max="4096" step="1" placeholder="256" required>
                             <span class="input-group-text">GB</span>
                         </div>
                     </div>
@@ -178,15 +178,15 @@ $catalogJson = json_encode($phoneModels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX
 
                     <div class="col-md-4">
                         <label class="form-label small fw-medium">Purchase Price *</label>
-                        <input type="number" step="0.01" min="0" name="purchase_price" id="purchasePriceInput" class="form-control apple-input" placeholder="0.00" required>
+                        <input type="number" step="0.01" min="0.01" name="purchase_price" id="purchasePriceInput" class="form-control apple-input" placeholder="0.00" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label small fw-medium">Target Asking Price *</label>
-                        <input type="number" step="0.01" min="0" name="asking_price" class="form-control apple-input" placeholder="0.00" required>
+                        <input type="number" step="0.01" min="0.01" name="asking_price" id="askingPriceInput" class="form-control apple-input" placeholder="0.00" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label small fw-medium">Minimum Floor Price</label>
-                        <input type="number" step="0.01" min="0" name="min_selling_price" class="form-control apple-input" placeholder="0.00">
+                        <input type="number" step="0.01" min="0" name="min_selling_price" id="minSellingPriceInput" class="form-control apple-input" placeholder="0.00">
                     </div>
 
                     <div class="col-12">

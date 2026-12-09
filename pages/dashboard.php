@@ -238,7 +238,12 @@ $chartPayload = [
                                     <td>
                                         <div class="small text-secondary text-uppercase fw-semibold"><?= e($phone['brand'] ?? '') ?></div>
                                         <div class="fw-medium"><?= e(displayModelName($phone['brand'] ?? '', $phone['model'] ?? '')) ?></div>
-                                        <div class="small text-secondary"><?= e(formatSpecsGb('', $phone['storage'] ?? '') . ' • ' . ($phone['color'] ?? '')) ?></div>
+                                        <?php if (($phone['item_category'] ?? 'phone') !== 'other'): ?>
+                                            <?php $phoneSpecs = formatSpecsGb($phone['ram'] ?? '', $phone['storage'] ?? ''); ?>
+                                            <?php if ($phoneSpecs !== '—'): ?>
+                                                <div class="small text-secondary"><?= e($phoneSpecs) ?></div>
+                                            <?php endif; ?>
+                                        <?php endif; ?>
                                     </td>
                                     <td><?= e(formatMoney($cost)) ?></td>
                                     <td><?= e(formatMoney((int)($phone['asking_price_cents'] ?? 0))) ?></td>

@@ -31,6 +31,7 @@ function attemptLogin(string $username, string $password): bool
                 $_SESSION['auth_user'] = [
                     'id'        => $user['id'] ?? 'USR-OWNER',
                     'username'  => $user['username'] ?? $cleanUser,
+                    'isolated_data' => !empty($user['isolated_data']),
                     'logged_in' => date('c'),
                 ];
                 return true;

@@ -219,12 +219,12 @@ $netCashFlowCents = calculateCashFlow($payments);
                 <div class="d-flex flex-column gap-2">
                     <?php foreach ($recentPayments as $pay): ?>
                         <?php $isIn = ($pay['direction'] ?? 'in') === 'in'; ?>
-                        <div class="spec-box d-flex justify-content-between align-items-center">
-                            <div>
+                        <div class="spec-box ledger-entry d-flex justify-content-between align-items-center gap-2">
+                            <div class="ledger-entry-label flex-grow-1">
                                 <div class="small fw-medium"><?= e($pay['notes'] ?? $pay['transaction_id'] ?? '') ?></div>
                                 <div class="small text-secondary"><?= e(formatDateDisplay($pay['date'] ?? '')) ?> • <?= e($pay['method'] ?? '') ?></div>
                             </div>
-                            <div class="fw-bold <?= $isIn ? 'text-success' : 'text-danger' ?>">
+                            <div class="ledger-entry-amount fw-bold <?= $isIn ? 'text-success' : 'text-danger' ?>">
                                 <?= $isIn ? '+' : '-' ?><?= e(formatMoney((int)($pay['amount_cents'] ?? 0))) ?>
                             </div>
                         </div>

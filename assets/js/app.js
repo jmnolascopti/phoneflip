@@ -1,4 +1,98 @@
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-auth-target]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const targetId = button.dataset.authTarget;
+            document.getElementById('loginForm')?.classList.toggle('d-none', targetId !== 'loginForm');
+            document.querySelectorAll('.auth-panel').forEach((panel) => {
+                panel.classList.toggle('d-none', panel.id !== targetId);
+            });
+        });
+    });
+
+    const requestedAuthPanel = new URLSearchParams(window.location.search).get('auth');
+    if (requestedAuthPanel === 'register' || requestedAuthPanel === 'forgot') {
+        document.querySelector(`[data-auth-target="${requestedAuthPanel}Panel"]`)?.click();
+    }
+
+    document.querySelectorAll('form[data-password-confirm]').forEach((form) => {
+        const passwordInput = form.querySelector('[name="password"], [name="new_password"]');
+        const confirmInput = form.querySelector('[name="confirm_password"]');
+        if (!passwordInput || !confirmInput) return;
+        const validateMatch = () => {
+            confirmInput.setCustomValidity(confirmInput.value && confirmInput.value !== passwordInput.value
+                ? 'Passwords do not match.'
+                : '');
+        };
+        passwordInput.addEventListener('input', validateMatch);
+        confirmInput.addEventListener('input', validateMatch);
+    });
+
+    const initializeSearchableSelect = (select) => {
+        if (!window.Choices || select.dataset.searchable === 'true') return;
+        select.dataset.searchable = 'true';
+        const wasRequired = select.required;
+        const choices = new window.Choices(select, {
+            allowHTML: false,
+            itemSelectText: '',
+            searchEnabled: true,
+            searchPlaceholderValue: 'Type to search...',
+            searchResultLimit: 1000,
+            shouldSort: false
+        });
+        select._choicesInstance = choices;
+        if (wasRequired) {
+            select.dataset.choiceRequired = 'true';
+            select.required = false;
+            select.addEventListener('change', () => {
+                const wrapper = select.closest('.choices');
+                wrapper?.classList.remove('is-invalid');
+                wrapper?.querySelector('.choices-validation-message')?.remove();
+            });
+        }
+    };
+
+    document.querySelectorAll('select').forEach(initializeSearchableSelect);
+    if (window.Choices && document.body) {
+        new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (!(node instanceof Element)) return;
+                    if (node.matches('select')) initializeSearchableSelect(node);
+                    node.querySelectorAll('select').forEach(initializeSearchableSelect);
+                });
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    document.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        const missingSelect = Array.from(form.querySelectorAll('select[data-choice-required="true"]'))
+            .find((select) => !select.disabled && !select.value);
+        if (!missingSelect) return;
+
+        event.preventDefault();
+        const wrapper = missingSelect.closest('.choices');
+        wrapper?.classList.add('is-invalid');
+        if (wrapper && !wrapper.querySelector('.choices-validation-message')) {
+            const message = document.createElement('div');
+            message.className = 'choices-validation-message small text-danger mt-1';
+            message.textContent = 'Please choose an option.';
+            wrapper.appendChild(message);
+        }
+        missingSelect._choicesInstance?.showDropdown();
+        wrapper?.querySelector('.choices__input--cloned')?.focus();
+    }, true);
+
+    const focusTarget = new URLSearchParams(window.location.search).get('focus');
+    if (focusTarget) {
+        requestAnimationFrame(() => {
+            const target = document.getElementById(focusTarget);
+            const searchInput = target?.closest('.choices')?.querySelector('.choices__input--cloned');
+            (searchInput || target)?.focus();
+        });
+    }
+
     document.querySelectorAll('.modal').forEach((modalEl) => {
         if (modalEl.parentElement !== document.body) {
             document.body.appendChild(modalEl);
@@ -149,6 +243,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     const salePhoneSelect = document.getElementById('salePhoneSelect');
+    const saleItemReview = document.getElementById('saleItemReview');
+    const saleItemReviewed = document.getElementById('saleItemReviewed');
     const salePriceInput = document.getElementById('salePriceInput');
     const saleExpenseInput = document.getElementById('saleExpenseInput');
     const saleDealTypeSelect = document.getElementById('saleDealTypeSelect');
@@ -161,6 +257,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const salePreviewFloor = document.getElementById('salePreviewFloor');
     const salePreviewProfit = document.getElementById('salePreviewProfit');
     const salePreviewRoi = document.getElementById('salePreviewRoi');
+
+    const updateSaleItemReview = () => {
+        if (!salePhoneSelect || !saleItemReview || !saleItemReviewed) return;
+        const opt = salePhoneSelect.options[salePhoneSelect.selectedIndex];
+        const hasSelection = Boolean(salePhoneSelect.value && opt);
+        saleItemReview.classList.toggle('d-none', !hasSelection);
+        saleItemReviewed.disabled = !hasSelection;
+        saleItemReviewed.checked = false;
+        if (!hasSelection) return;
+
+        const values = {
+            Category: opt.dataset.category,
+            Brand: opt.dataset.brand,
+            Model: opt.dataset.model,
+            Ram: opt.dataset.ram,
+            Storage: opt.dataset.storage,
+            Color: opt.dataset.color,
+            Condition: opt.dataset.condition,
+            Imei: opt.dataset.imei,
+            Serial: opt.dataset.serial,
+            Asking: opt.dataset.reviewAsking,
+            Floor: opt.dataset.reviewFloor,
+            Cost: opt.dataset.reviewCost
+        };
+        const fields = {
+            Category: 'saleReviewCategory', Brand: 'saleReviewBrand', Model: 'saleReviewModel',
+            Ram: 'saleReviewRam', Storage: 'saleReviewStorage', Color: 'saleReviewColor',
+            Condition: 'saleReviewCondition', Imei: 'saleReviewImei', Serial: 'saleReviewSerial',
+            Asking: 'saleReviewAsking', Floor: 'saleReviewFloor', Cost: 'saleReviewCost'
+        };
+        Object.entries(fields).forEach(([key, id]) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = values[key] || 'Not set';
+        });
+        const isPhone = opt.dataset.category === 'Phone';
+        document.getElementById('saleReviewRamWrap')?.classList.toggle('d-none', !isPhone);
+        document.getElementById('saleReviewStorageWrap')?.classList.toggle('d-none', !isPhone);
+    };
 
     const updateSaleCalculator = () => {
         if (!salePhoneSelect) return;
@@ -191,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 salePriceInput.value = asking;
             }
             updateSaleCalculator();
+            updateSaleItemReview();
         });
         if (salePhoneSelect.value) {
             const opt = salePhoneSelect.options[salePhoneSelect.selectedIndex];
@@ -198,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 salePriceInput.value = opt.dataset.asking;
             }
             updateSaleCalculator();
+            updateSaleItemReview();
         }
     }
     if (salePriceInput) salePriceInput.addEventListener('input', updateSaleCalculator);
@@ -218,6 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.js-confirm-sale').forEach((form) => {
         form.addEventListener('submit', (event) => {
+            if (saleItemReviewed && !saleItemReviewed.checked) {
+                event.preventDefault();
+                saleItemReviewed.reportValidity();
+                return;
+            }
             const dealType = form.querySelector('[name="deal_type"]')?.value || 'direct_sale';
             const warrantyInput = form.querySelector('[name="buyer_warranty_days"]');
             const warrantyDays = warrantyInput && !warrantyInput.disabled ? (warrantyInput.value || '0') : '0';
