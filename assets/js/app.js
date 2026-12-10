@@ -111,16 +111,114 @@ document.addEventListener('DOMContentLoaded', () => {
     const openSidebar = () => {
         if (sidebar) sidebar.classList.add('open');
         if (backdrop) backdrop.classList.add('show');
+        document.body.style.overflow = 'hidden';
     };
 
     const closeSidebar = () => {
         if (sidebar) sidebar.classList.remove('open');
         if (backdrop) backdrop.classList.remove('show');
+        document.body.style.overflow = '';
     };
 
     if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
     if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
     if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+    /* ============================================
+       MOBILE SIDEBAR ENHANCEMENTS
+       ============================================ */
+
+    // Close sidebar on navigation link click (mobile)
+    if (sidebar) {
+        sidebar.querySelectorAll('.nav-item-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    closeSidebar();
+                }
+            });
+        });
+    }
+
+    // Swipe to close sidebar
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    if (sidebar) {
+        sidebar.addEventListener('touchstart', (e) => {
+            if (!sidebar.classList.contains('open')) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isSwiping = true;
+        }, { passive: true });
+
+        sidebar.addEventListener('touchmove', (e) => {
+            if (!isSwiping || !sidebar.classList.contains('open')) return;
+            const touchX = e.touches[0].clientX;
+            const touchY = e.touches[0].clientY;
+            const deltaX = touchX - touchStartX;
+            const deltaY = touchY - touchStartY;
+            
+            // Only handle horizontal swipe (right to left)
+            if (Math.abs(deltaX) > Math.abs(deltaY) && deltaX < -30) {
+                e.preventDefault();
+                sidebar.style.transform = `translateX(${Math.max(deltaX, -300)}px)`;
+            }
+        }, { passive: false });
+
+        sidebar.addEventListener('touchend', (e) => {
+            if (!isSwiping) return;
+            isSwiping = false;
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            
+            sidebar.style.transition = 'transform 220ms var(--ease-apple)';
+            
+            if (deltaX < -80) {
+                closeSidebar();
+            } else {
+                sidebar.style.transform = '';
+            }
+            
+            // Reset transition after animation
+            setTimeout(() => {
+                sidebar.style.transition = '';
+            }, 220);
+        });
+    }
+
+    // Swipe from left edge to open sidebar
+    let edgeTouchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth >= 992) return;
+        if (sidebar?.classList.contains('open')) return;
+        edgeTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+        if (window.innerWidth >= 992) return;
+        if (sidebar?.classList.contains('open')) return;
+        const touchX = e.touches[0].clientX;
+        const deltaX = touchX - edgeTouchStartX;
+        
+        // Only trigger from left edge (within 20px)
+        if (edgeTouchStartX < 20 && deltaX > 50) {
+            openSidebar();
+        }
+    }, { passive: true });
+
+    // Handle resize - close sidebar if desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 992 && sidebar?.classList.contains('open')) {
+            closeSidebar();
+        }
+    });
+
+    // Keyboard: Escape to close sidebar
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar?.classList.contains('open')) {
+            closeSidebar();
+        }
+    });
 
     const chartDataEl = document.getElementById('dashboardChartData');
     if (chartDataEl && window.Chart) {
@@ -912,4 +1010,232 @@ document.addEventListener('DOMContentLoaded', () => {
             expenseBox.classList.toggle('d-none', !expenseToggle.checked);
         });
     }
+
+    /* ============================================
+       MOBILE ENHANCEMENTS
+       ============================================ */
+
+    // Make modals fullscreen on mobile
+    function enhanceModalsForMobile() {
+        const modals = document.querySelectorAll('.modal');
+        const isMobile = window.innerWidth < 576;
+        
+        modals.forEach(modal => {
+            const dialog = modal.querySelector('.modal-dialog');
+            if (!dialog) return;
+            
+            if (isMobile) {
+                dialog.classList.add('modal-fullscreen-sm-down');
+            } else {
+                dialog.classList.remove('modal-fullscreen-sm-down');
+            }
+        });
+    }
+
+    // Run on load
+    enhanceModalsForMobile();
+    
+    // Run on resize
+    let modalResizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(modalResizeTimeout);
+        modalResizeTimeout = setTimeout(enhanceModalsForMobile, 150);
+    });
+
+    // Chart resize handler for orientation change
+    function handleChartResize() {
+        if (window.Chart) {
+            Chart.helpers.each(Chart.instances, (instance) => {
+                if (instance && instance.resize) {
+                    instance.resize();
+                }
+            });
+        }
+    }
+
+    window.addEventListener('orientationchange', () => {
+        setTimeout(handleChartResize, 300);
+    });
+
+    window.addEventListener('resize', () => {
+        clearTimeout(window.chartResizeTimeout);
+        window.chartResizeTimeout = setTimeout(handleChartResize, 150);
+    });
+
+    // Enhance forms for mobile
+    function enhanceFormsForMobile() {
+        // Add proper input modes and autocomplete
+        document.querySelectorAll('input[type="text"]').forEach(input => {
+            if (!input.hasAttribute('inputmode')) {
+                const name = input.name || '';
+                const placeholder = input.placeholder || '';
+                const lower = (name + ' ' + placeholder).toLowerCase();
+                
+                if (lower.includes('email')) {
+                    input.type = 'email';
+                    input.autocomplete = 'email';
+                } else if (lower.includes('phone') || lower.includes('mobile') || lower.includes('tel')) {
+                    input.type = 'tel';
+                    input.autocomplete = 'tel';
+                } else if (lower.includes('url') || lower.includes('website')) {
+                    input.type = 'url';
+                    input.autocomplete = 'url';
+                } else if (lower.includes('search')) {
+                    input.setAttribute('inputmode', 'search');
+                } else if (lower.includes('name')) {
+                    input.autocomplete = 'name';
+                } else if (lower.includes('address')) {
+                    input.autocomplete = 'street-address';
+                }
+            }
+        });
+
+        // Number inputs
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.setAttribute('inputmode', 'decimal');
+        });
+
+        // Prevent zoom on focus for iOS (font-size >= 16px already handled in CSS)
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.style.fontSize === '' && window.getComputedStyle(el).fontSize === '16px') {
+                // Already good
+            } else if (parseFloat(window.getComputedStyle(el).fontSize) < 16) {
+                el.style.fontSize = '16px';
+            }
+        });
+    }
+
+    enhanceFormsForMobile();
+
+    // Table responsive: add data-label attributes for mobile card view
+    function enhanceTablesForMobile() {
+        document.querySelectorAll('.apple-table').forEach(table => {
+            const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+            table.querySelectorAll('tbody tr').forEach(row => {
+                row.querySelectorAll('td').forEach((cell, index) => {
+                    if (headers[index]) {
+                        cell.setAttribute('data-label', headers[index]);
+                    }
+                });
+            });
+        });
+    }
+
+    enhanceTablesForMobile();
+
+    // Observe for dynamically added tables
+    if (window.MutationObserver) {
+        new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === 1) { // Element node
+                        if (node.matches('.apple-table')) {
+                            enhanceTablesForMobile();
+                        }
+                        node.querySelectorAll('.apple-table').forEach(enhanceTablesForMobile);
+                    }
+                });
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    // Better touch feedback for interactive elements
+    function addTouchFeedback() {
+        const selector = [
+            '.btn',
+            '.btn-apple-primary',
+            '.btn-apple-secondary',
+            '.btn-icon',
+            '.nav-item-link',
+            '.apple-card.kpi-card',
+            '.spec-box',
+            '.detail-thumb-card',
+            '.status-pill-badge',
+            '.link-apple'
+        ].join(', ');
+        
+        const interactiveElements = document.querySelectorAll(selector);
+        
+        interactiveElements.forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.classList.add('touch-active');
+            }, { passive: true });
+            
+            el.addEventListener('touchend', () => {
+                setTimeout(() => el.classList.remove('touch-active'), 100);
+            }, { passive: true });
+            
+            el.addEventListener('touchcancel', () => {
+                el.classList.remove('touch-active');
+            }, { passive: true });
+        });
+    }
+
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        addTouchFeedback();
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Close sidebar if open on mobile
+                if (window.innerWidth < 992) {
+                    closeSidebar();
+                }
+            }
+        });
+    });
+
+    // Lazy load images in image preview grids
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                }
+            });
+        }, { rootMargin: '50px' });
+
+        document.querySelectorAll('.image-preview-grid img[data-src], .detail-thumb-img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+    }
+
+    // Add loading state to forms on submit
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"], input[type="submit"]');
+            if (submitBtn && !submitBtn.disabled) {
+                submitBtn.classList.add('is-submitting');
+                submitBtn.disabled = true;
+                
+                // Re-enable after 10s as fallback
+                setTimeout(() => {
+                    submitBtn.classList.remove('is-submitting');
+                    submitBtn.disabled = false;
+                }, 10000);
+            }
+        });
+    });
+
+    // Clean up submitting state on page hide
+    window.addEventListener('pagehide', () => {
+        document.querySelectorAll('.is-submitting').forEach(btn => {
+            btn.classList.remove('is-submitting');
+            btn.disabled = false;
+        });
+    });
 });
