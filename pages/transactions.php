@@ -48,10 +48,19 @@ $netCashFlowCents = calculateCashFlow($payments);
         <span class="badge-apple"><?= e((string)count($filtered)) ?> Transactions</span>
         <span class="small text-secondary">Net Cash Flow: <strong class="<?= $netCashFlowCents >= 0 ? 'text-success' : 'text-danger' ?>"><?= e(formatMoney($netCashFlowCents)) ?></strong></span>
     </div>
-    <div class="d-flex gap-2">
-        <a href="index.php?page=purchases" class="btn btn-apple-secondary btn-sm">+ Purchase</a>
-        <a href="index.php?page=sales" class="btn btn-apple-primary btn-sm">+ Sale</a>
-        <a href="index.php?page=trade-ins" class="btn btn-apple-secondary btn-sm">+ Trade-In</a>
+    <div class="d-flex gap-2 flex-wrap transactions-header">
+        <a href="index.php?page=purchases" class="btn btn-apple-secondary btn-sm flex-fill">
+            <i data-lucide="plus-circle" class="icon-sm"></i>
+            <span>New Purchase</span>
+        </a>
+        <a href="index.php?page=sales" class="btn btn-apple-primary btn-sm flex-fill">
+            <i data-lucide="badge-dollar-sign" class="icon-sm"></i>
+            <span>Record Sale</span>
+        </a>
+        <a href="index.php?page=trade-ins" class="btn btn-apple-secondary btn-sm flex-fill">
+            <i data-lucide="repeat" class="icon-sm"></i>
+            <span>Trade-In</span>
+        </a>
     </div>
 </div>
 

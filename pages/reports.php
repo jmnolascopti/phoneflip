@@ -109,11 +109,14 @@ $monthLabel = date('F Y', strtotime($selectedMonth . '-01'));
 
 <div class="apple-card p-3 mb-4 no-print">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <form method="get" action="index.php" class="d-flex align-items-center gap-2">
+        <form method="get" action="index.php" class="d-flex align-items-center gap-2 flex-wrap w-100 w-md-auto">
             <input type="hidden" name="page" value="reports">
-            <label class="small fw-medium text-secondary mb-0">Statement Month:</label>
-            <input type="month" name="month" class="form-control form-control-sm apple-input" value="<?= e($selectedMonth) ?>" style="width: 170px;">
-            <button type="submit" class="btn btn-apple-primary btn-sm">Generate</button>
+            <label class="small fw-medium text-secondary mb-0 me-2">Statement Month:</label>
+            <input type="month" name="month" class="form-control form-control-sm apple-input flex-fill" value="<?= e($selectedMonth) ?>" style="min-width: 150px;">
+            <button type="submit" class="btn btn-apple-primary btn-sm w-100 w-md-auto">
+                <i data-lucide="refresh-cw" class="icon-sm"></i>
+                <span>Generate</span>
+            </button>
         </form>
 
         <div class="d-flex flex-wrap gap-2">

@@ -701,6 +701,13 @@ body {
         display: none !important;
     }
 
+    .transactions-header .btn.flex-fill {
+        flex: 0 0 calc(33.333% - 4px);
+        max-width: calc(33.333% - 4px);
+        min-width: 0;
+    }
+}
+
     .app-content {
         padding: var(--space-3);
     }
@@ -732,13 +739,11 @@ body {
         }
     }
 }
-
 /* --- Mobile: < 576px --- */
 @media (max-width: 575.98px) {
     :root {
         --topbar-height: 48px;
     }
-
     .app-content {
         padding: var(--space-2);
     }
@@ -751,7 +756,19 @@ body {
         font-size: var(--text-xl);
     }
 
-    .metric-strip {
+        /* Header icon-only buttons on extra small */
+    .app-topbar .btn-icon.btn-apple-secondary,
+    .app-topbar .btn-icon.btn-apple-primary {
+        width: var(--touch-target);
+        height: var(--touch-target);
+        min-width: var(--touch-target);
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+.metric-strip {
         flex-direction: column;
         align-items: flex-start;
         gap: var(--space-1);
@@ -1107,7 +1124,6 @@ body {
     .app-main {
         margin-left: 0 !important;
     }
-
     .app-content {
         padding: 0 !important;
     }
@@ -1311,7 +1327,6 @@ body {
     .app-main {
         margin-left: 0 !important;
     }
-
     .app-content {
         padding: 0 !important;
     }
@@ -1609,7 +1624,6 @@ body {
     .app-main {
         margin-left: 0 !important;
     }
-
     .app-content {
         padding: 0 !important;
     }
@@ -2073,4 +2087,36 @@ html.theme-transitioning .btn-apple-secondary {
 
 .password-toggle-btn:active {
     transform: translateY(-50%) scale(0.92);
+}
+
+/* --- Transactions Page Mobile Buttons (extra small) --- */
+@media (max-width: 575.98px) {
+    .transactions-header .d-flex.flex-wrap {
+        justify-content: center;
+    }
+
+    .transactions-header .btn.flex-fill {
+        flex: 0 0 calc(33.333% - 4px);
+        max-width: calc(33.333% - 4px);
+        min-width: 0;
+    }
+
+    .app-topbar .btn.flex-fill {
+        flex: 0 0 auto;
+        max-width: none;
+    }
+}
+
+/* Header icon-only buttons on extra small */
+@media (max-width: 575.98px) {
+    .app-topbar .btn-icon.btn-apple-secondary,
+    .app-topbar .btn-icon.btn-apple-primary {
+        width: var(--touch-target);
+        height: var(--touch-target);
+        min-width: var(--touch-target);
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 }

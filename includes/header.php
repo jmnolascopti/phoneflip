@@ -75,18 +75,24 @@ $faviconHref = 'data:image/svg+xml,' . rawurlencode($faviconSvg);
                     <p class="topbar-subtitle mb-0 text-truncate"><?= e($settings['business_name']) ?></p>
                 </div>
             </div>
-            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <div class="d-flex align-items-center gap-2 flex-wrap flex-shrink-0">
                 <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Switch Dark / Light Mode" aria-label="Switch Theme">
                     <i data-lucide="moon" id="themeIconMoon"></i>
                     <i data-lucide="sun" id="themeIconSun" class="d-none"></i>
                 </button>
-                <a href="index.php?page=purchases" class="btn btn-apple-secondary btn-sm">
+                <a href="index.php?page=purchases" class="btn btn-apple-secondary btn-sm d-none d-sm-inline-flex">
                     <i data-lucide="plus-circle" class="icon-sm"></i>
-                    <span class="d-none d-sm-inline">New Purchase</span>
+                    <span>New Purchase</span>
                 </a>
-                <a href="index.php?page=sales" class="btn btn-apple-primary btn-sm">
+                <a href="index.php?page=purchases" class="btn btn-icon btn-apple-secondary btn-sm d-sm-none" title="New Purchase">
+                    <i data-lucide="plus-circle" class="icon-sm"></i>
+                </a>
+                <a href="index.php?page=sales" class="btn btn-apple-primary btn-sm d-none d-sm-inline-flex">
                     <i data-lucide="badge-dollar-sign" class="icon-sm"></i>
-                    <span class="d-none d-sm-inline">Record Sale</span>
+                    <span>Record Sale</span>
+                </a>
+                <a href="index.php?page=sales" class="btn btn-icon btn-apple-primary btn-sm d-sm-none" title="Record Sale">
+                    <i data-lucide="badge-dollar-sign" class="icon-sm"></i>
                 </a>
             </div>
         </header>
